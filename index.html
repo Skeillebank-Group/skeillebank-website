@@ -195,6 +195,8 @@ section { padding-block: 72px; border-top: 1px solid var(--line); scroll-margin-
 .product p { color: var(--muted); max-width: 36em; }
 .status { font-size: 14px; font-weight: 500; white-space: nowrap; padding: 5px 10px; border: 1px solid var(--line); border-radius: 3px; color: var(--fg); justify-self: end; }
 .status.dev { border-color: var(--slate); color: var(--slate); }
+a.status.go { text-decoration: none; border-color: var(--accent); color: var(--accent); font-weight: 600; transition: background .15s, color .15s; }
+a.status.go:hover, a.status.go:focus-visible { background: var(--accent); color: var(--accent-fg); }
 .product.later h3, .product.later p { opacity: 0.72; }
 .more { display: inline-block; margin-top: 10px; color: var(--accent); font-weight: 600; text-underline-offset: 3px; }
 .more:hover { text-decoration-thickness: 2px; }
@@ -526,7 +528,7 @@ footer.sfoot { display: grid; justify-items: center; text-align: center; gap: 0;
           <p><span class="cure-label">Headache:</span> Finding somewhere you both like, within budget, on an evening you're both free, and ending up at the same two places again.</p>
           <p><span class="cure-label">Treatment:</span> Say where you're starting, when, and what you both like. iKveld plans the whole evening, from dinner to when to set off, with a backup if it rains, and the two of you choose. Friends can vote on a night out too. Open now in Omagh, Enniskillen, Derry/Londonderry and Strabane, free until 28 February 2027. <a class="more" href="https://ikveld.com">Learn more about iKveld</a></p>
         </div>
-        <span class="status">Open now</span>
+        <a class="status go" href="https://app.ikveld.com">Open now</a>
       </article>
     </div>
     <p class="land">Different headaches, one habit: find the cause, then fix only that.</p>
