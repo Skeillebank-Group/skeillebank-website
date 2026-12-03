@@ -46,7 +46,7 @@ runs:
       run: |
         set -uo pipefail
         check() { # exit 0 (clean) and 1 (FAILs found) both give a report; 2 means the check itself broke
-          node "$GITHUB_ACTION_PATH/brand-check.mjs" "$1" --json > "$2"; code=$?
+          code=0; node "$GITHUB_ACTION_PATH/brand-check.mjs" "$1" --json > "$2" || code=$? # the shell stops on any error otherwise
           if [ "$code" -gt 1 ]; then echo "::error title=Brand check::The check itself failed on $1 (exit $code)"; cat "$2"; exit 2; fi
         }
         check head/site "$RUNNER_TEMP/brand-head.json"
