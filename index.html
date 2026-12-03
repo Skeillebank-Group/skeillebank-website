@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Skeillebank: software and database fixes for businesses in Northern Ireland</title>
-<meta name="description" content="Skeillebank Ltd, in Omagh, Northern Ireland, fixes business headaches: slow systems, spreadsheets that run the business, and software you pay too much for. Book a free 30-minute call. Makers of EntryCode, Skiftora, BokaPay and iKveld.">
+<title>Skeillebank: apps and software for businesses in Northern Ireland</title>
+<meta name="description" content="Skeillebank Ltd, in Omagh, Northern Ireland, builds apps: our own (EntryCode, Skiftora, BokaPay and iKveld) and apps for your business. First, a straight answer on whether you need one. Book a free 30-minute call.">
 <link rel="canonical" href="https://skeillebank.com/">
 <link rel="icon" href="logo.webp" type="image/webp">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Skeillebank">
-<meta property="og:title" content="Skeillebank: what's giving your business a headache?">
-<meta property="og:description" content="Slow reports, systems that crawl at month-end, spreadsheets only one person understands, software you pay for and half use. Book a free 30-minute call and get a straight answer.">
+<meta property="og:title" content="Skeillebank: we build apps, ours and yours">
+<meta property="og:description" content="Four apps of our own, and apps built for businesses in Northern Ireland. Tell us what&#x27;s giving your business a headache, and we&#x27;ll tell you straight whether it needs a new app, a fix, or nothing at all.">
 <meta property="og:url" content="https://skeillebank.com/">
 <meta property="og:image" content="https://skeillebank.com/email-logo.png">
 <meta property="og:locale" content="en_GB">
@@ -198,7 +198,7 @@ section { padding-block: 72px; border-top: 1px solid var(--line); scroll-margin-
 a.status.go { text-decoration: none; border-color: var(--accent); color: var(--accent); font-weight: 600; transition: background .15s, color .15s; }
 a.status.go:hover, a.status.go:focus-visible { background: var(--accent); color: var(--accent-fg); }
 .product.later h3, .product.later p { opacity: 0.72; }
-.more { display: inline-block; margin-top: 10px; color: var(--accent); font-weight: 600; text-underline-offset: 3px; }
+.more { display: block; width: fit-content; margin-top: 10px; color: var(--accent); font-weight: 600; text-underline-offset: 3px; }
 .more:hover { text-decoration-thickness: 2px; }
 
 /* work with us */
@@ -249,6 +249,8 @@ a.status.go:hover, a.status.go:focus-visible { background: var(--accent); color:
 /* contact call button */
 .call-btn { justify-self: start; }
 .hint-line { font-size: 14px; color: var(--muted); }
+.enquiry { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.enquiry a { color: var(--accent); font-weight: 600; text-underline-offset: 3px; }
 
 /* about */
 .about { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
@@ -300,7 +302,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; display: f
 
 /* Layout from the brand voice (voice.md): closing lines, a breathing section, what we leave out, the product family */
 .land { margin-top: 44px; font-family: var(--font-display); font-weight: 600; font-size: clamp(22px, 2.6vw, 28px); line-height: 1.25; max-width: 28em; text-wrap: balance; }
-.land::before { content: ""; display: block; width: 40px; height: 3px; background: var(--star); margin-bottom: 16px; }
+.land::before { content: ""; display: block; width: 160px; height: 4px; background: var(--star); margin-bottom: 16px; }
 section.breath { padding-block: 104px; }
 .breath p { font-family: var(--font-display); font-weight: 700; font-size: clamp(28px, 4.2vw, 46px); line-height: 1.12; letter-spacing: -0.01em; max-width: 19em; text-wrap: balance; }
 .breath p span { color: var(--muted); }
@@ -352,9 +354,9 @@ footer.sfoot { display: grid; justify-items: center; text-align: center; gap: 0;
   <div class="wrap">
     <a class="wordmark" href="#top"><img src="logo.webp" alt="" width="38" height="40"><span class="wm">Skeillebank<i>.</i></span></a>
     <nav class="nav" aria-label="Main">
+      <a href="#treated">Our apps</a>
+      <a href="#ideas">Built for you</a>
       <a href="#headaches">Headaches</a>
-      <a href="#how">How it works</a>
-      <a href="#treated">Treated</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -364,11 +366,11 @@ footer.sfoot { display: grid; justify-items: center; text-align: center; gap: 0;
 <main class="wrap" id="top">
   <div class="hero">
     <div>
-      <h1>What's giving your business a headache?</h1>
-      <p class="lead">The report that takes all morning, the spreadsheet only one person dares to touch, the software you pay for and half use. We find the cause and tell you straight what it takes to fix, and if you're paying too much.</p>
+      <h1>We build apps. Ours, and yours.</h1>
+      <p class="lead">We've built four of our own: for a club door, a Saturday rota, a payment on the job and a night out. Tell us what's giving your business a headache, and we'll tell you straight whether it needs a new app, a fix to what you have, or nothing at all.</p>
       <div class="cta-row">
         <a class="btn primary" href="mailto:info@skeillebank.com?subject=Free%2030-minute%20call">Book a free 30-minute call</a>
-        <a class="btn ghost" href="#contact">Or email us</a>
+        <a class="btn ghost" href="#treated">See what we've built</a>
       </div>
     </div>
 
@@ -387,6 +389,85 @@ footer.sfoot { display: grid; justify-items: center; text-align: center; gap: 0;
       <div class="plan-note">Illustrative example.</div>
     </div>
   </div>
+
+  <section id="treated">
+    <div class="sec-head">
+      <h2>Four apps of our own</h2>
+      <p>Each began as somebody's headache. They're the best way to see how we build.</p>
+    </div>
+    <div class="products">
+      <article class="product">
+        <div class="product-name">
+          <img class="product-logo" src="logos/entrycode.svg" width="76" height="76" alt="">
+          <div>
+            <h3 aria-label="EntryCode"><span class="wm-a ec">Entry</span><span class="wm-b ec">Code</span></h3>
+            <p class="label tags">Ticketing and door entry</p>
+          </div>
+        </div>
+        <div class="cure">
+          <p><span class="cure-label">Headache:</span> Tickets screenshotted and passed around, queues when the wifi drops, and a fee on every ticket sold.</p>
+          <p><span class="cure-label">Treatment:</span> QR entry that keeps working offline, guests the venue approves, and payment straight to the venue's bank. <a class="more" href="https://entrycode.uk">Learn more about EntryCode</a> <a class="more" href="https://entrycode.uk/demo">Try the demo</a></p>
+        </div>
+        <span class="status dev">In development</span>
+      </article>
+      <article class="product">
+        <div class="product-name">
+          <img class="product-logo" src="logos/skiftora.svg" width="76" height="76" alt="">
+          <div>
+            <h3 aria-label="Skiftora"><span class="wm-a sk">Skift</span><span class="wm-b sk">ora</span></h3>
+            <p class="label tags">Staff scheduling</p>
+          </div>
+        </div>
+        <div class="cure">
+          <p><span class="cure-label">Headache:</span> Guessing how many staff a Saturday needs, and finding out at 20:00 that you guessed wrong.</p>
+          <p><span class="cure-label">Treatment:</span> Staffing suggestions from the weather, local events and your own history. A manager approves every rota. <a class="more" href="https://skiftora.com">Learn more about Skiftora</a></p>
+        </div>
+        <span class="status dev">In development</span>
+      </article>
+      <article class="product">
+        <div class="product-name">
+          <img class="product-logo" src="logos/bokapay.svg" width="76" height="76" alt="">
+          <div>
+            <h3 aria-label="BokaPay"><span class="wm-a bp">Boka</span><span class="wm-b bp">Pay</span></h3>
+            <p class="label tags">Payments for the trades</p>
+          </div>
+        </div>
+        <div class="cure">
+          <p><span class="cure-label">Headache:</span> A card fee on every sale, and invoices chased for weeks.</p>
+          <p><span class="cure-label">Treatment:</span> Get paid on the job: the customer scans a QR code or opens a link and pays by bank or card, straight to your account. <a class="more" href="https://bokapay.co.uk">Learn more about BokaPay</a></p>
+        </div>
+        <span class="status dev">In development</span>
+      </article>
+      <article class="product">
+        <div class="product-name">
+          <img class="product-logo" src="logos/ikveld.svg" width="76" height="76" alt="">
+          <div>
+            <h3>iKveld</h3>
+            <p class="label tags">Date nights and nights out</p>
+          </div>
+        </div>
+        <div class="cure">
+          <p><span class="cure-label">Headache:</span> Finding somewhere you both like, within budget, on an evening you're both free, and ending up at the same two places again.</p>
+          <p><span class="cure-label">Treatment:</span> Two or three whole evenings, from dinner to when to set off, and the two of you choose. Friends can vote on a night out too. Free in four towns in the north west until 28 February 2027. <a class="more" href="https://ikveld.com">Learn more about iKveld</a></p>
+        </div>
+        <a class="status go" href="https://app.ikveld.com">Open now</a>
+      </article>
+    </div>
+    <p class="land">We build for ourselves the way we'd build for you.</p>
+  </section>
+
+  <section id="ideas">
+    <div class="idea-band">
+      <div>
+        <h2>An app for your business, built around the way you work</h2>
+      </div>
+      <div class="idea-text">
+        <p>Web apps, phone apps for Android and iPhone, and the database underneath, designed with the people who'll use them.</p>
+        <p>We take on a few projects at a time, so each one gets our full attention. And if the idea is right, we'll go into partnership and build it with you.</p>
+        <p><a class="more" href="mailto:info@skeillebank.com?subject=An%20app%20for%20my%20business">Tell us what it should do</a></p>
+      </div>
+    </div>
+  </section>
 
   <section id="headaches">
     <div class="sec-head">
@@ -419,7 +500,7 @@ footer.sfoot { display: grid; justify-items: center; text-align: center; gap: 0;
         <p>We compare what you pay for with what you use. Sometimes the answer is nothing.</p>
       </div>
     </div>
-    <p class="land">Few of them need something new to buy. Most just need someone to look.</p>
+    <p class="land">Not every headache needs a new app. Most just need someone to look.</p>
   </section>
 
   <section class="breath" aria-label="How headaches start">
@@ -441,10 +522,10 @@ footer.sfoot { display: grid; justify-items: center; text-align: center; gap: 0;
       </li>
       <li>
         <h3>You get a straight answer</h3>
-        <p>Fix what you have, build something small, switch to something cheaper, or leave it alone.</p>
+        <p>Fix what you have, build an app, switch to something cheaper, or leave it alone.</p>
       </li>
     </ol>
-    <p class="land">If it isn't worth doing, we'll say so.</p>
+    <p class="land">If it isn't worth building, we'll say so.</p>
   </section>
 
   <section id="without">
@@ -454,7 +535,7 @@ footer.sfoot { display: grid; justify-items: center; text-align: center; gap: 0;
     <ul class="without">
       <li>
         <h3>A sales pitch</h3>
-        <p>If what you have can be fixed, we'll fix it rather than sell you something new.</p>
+        <p>If what you have can be fixed, we'll fix it rather than build you something new.</p>
       </li>
       <li>
         <h3>A report nobody reads</h3>
@@ -468,97 +549,19 @@ footer.sfoot { display: grid; justify-items: center; text-align: center; gap: 0;
     <p class="land">Just the cause, the fix, and what it costs.</p>
   </section>
 
-  <section id="treated">
-    <div class="sec-head">
-      <h2>Our own products started as headaches</h2>
-      <p>Each began as somebody's headache: a club door, a Saturday rota, a card machine, a night out. Together they show the kind of fix we build.</p>
-    </div>
-    <div class="products">
-      <article class="product">
-        <div class="product-name">
-          <img class="product-logo" src="logos/entrycode.svg" width="76" height="76" alt="">
-          <div>
-            <h3 aria-label="EntryCode"><span class="wm-a ec">Entry</span><span class="wm-b ec">Code</span></h3>
-            <p class="label tags">Ticketing · Door entry</p>
-          </div>
-        </div>
-        <div class="cure">
-          <p><span class="cure-label">Headache:</span> Tickets screenshotted and passed around, queues when the wifi drops, and a fee on every ticket sold.</p>
-          <p><span class="cure-label">Treatment:</span> QR entry that keeps working offline, guests the venue approves, and payment straight to the venue's bank. <a class="more" href="https://entrycode.uk">Learn more about EntryCode</a> <a class="more" href="https://entrycode.uk/demo">Try the demo</a></p>
-        </div>
-        <span class="status dev">In development</span>
-      </article>
-      <article class="product">
-        <div class="product-name">
-          <img class="product-logo" src="logos/skiftora.svg" width="76" height="76" alt="">
-          <div>
-            <h3 aria-label="Skiftora"><span class="wm-a sk">Skift</span><span class="wm-b sk">ora</span></h3>
-            <p class="label tags">Staff scheduling</p>
-          </div>
-        </div>
-        <div class="cure">
-          <p><span class="cure-label">Headache:</span> Guessing how many staff a Saturday needs, and finding out at 20:00 that you guessed wrong.</p>
-          <p><span class="cure-label">Treatment:</span> Staffing suggestions from the weather, local events and your own history. A manager approves every rota. <a class="more" href="https://skiftora.com">Learn more about Skiftora</a></p>
-        </div>
-        <span class="status dev">In development</span>
-      </article>
-      <article class="product">
-        <div class="product-name">
-          <img class="product-logo" src="logos/bokapay.svg" width="76" height="76" alt="">
-          <div>
-            <h3 aria-label="BokaPay"><span class="wm-a bp">Boka</span><span class="wm-b bp">Pay</span></h3>
-            <p class="label tags">Payments · For the trades</p>
-          </div>
-        </div>
-        <div class="cure">
-          <p><span class="cure-label">Headache:</span> A card fee on every sale, and invoices chased for weeks.</p>
-          <p><span class="cure-label">Treatment:</span> Get paid on the job: the customer scans a QR code or opens a link and pays by bank or card, straight to your account. <a class="more" href="https://bokapay.co.uk">Learn more about BokaPay</a></p>
-        </div>
-        <span class="status dev">In development</span>
-      </article>
-      <article class="product">
-        <div class="product-name">
-          <img class="product-logo" src="logos/ikveld.svg" width="76" height="76" alt="">
-          <div>
-            <h3>iKveld</h3>
-            <p class="label tags">Date nights · Nights out</p>
-          </div>
-        </div>
-        <div class="cure">
-          <p><span class="cure-label">Headache:</span> Finding somewhere you both like, within budget, on an evening you're both free, and ending up at the same two places again.</p>
-          <p><span class="cure-label">Treatment:</span> Say where you're starting, when, and what you both like. iKveld plans the whole evening, from dinner to when to set off, with a backup if it rains, and the two of you choose. Friends can vote on a night out too. Open now in Omagh, Enniskillen, Derry/Londonderry and Strabane, free until 28 February 2027. <a class="more" href="https://ikveld.com">Learn more about iKveld</a></p>
-        </div>
-        <a class="status go" href="https://app.ikveld.com">Open now</a>
-      </article>
-    </div>
-    <p class="land">Different headaches, one habit: find the cause, then fix only that.</p>
-  </section>
-
-  <section id="ideas">
-    <div class="idea-band">
-      <div>
-        <h2>Not a headache, but something that should exist?</h2>
-      </div>
-      <div class="idea-text">
-        <p>We also build from scratch: web apps and APIs in C#, mobile apps, and the database underneath. And if the idea is right, we'll go into partnership and build it with you.</p>
-        <p><a class="more" href="#contact">Tell us about it</a></p>
-      </div>
-    </div>
-  </section>
-
   <section id="about">
     <div class="sec-head">
-      <h2>Twenty years of SQL Server and .NET</h2>
+      <h2>How we build</h2>
     </div>
     <div class="about">
       <div class="about-bio">
-        <p>Skeillebank was founded by Ivar Myrum Hagen, a database and .NET developer with more than 20 years of experience building and tuning SQL Server systems for fund administration, retail marketing and gaming.</p>
+        <p>Skeillebank is an app studio in County Tyrone. It was founded by Ivar Myrum Hagen, after more than 20 years of building and tuning SQL Server and .NET systems for fund administration, retail marketing and gaming.</p>
       </div>
       <div class="name-note">
           <p class="def-word"><b>skeillebank</b> <span class="def-meta">(<i>SKAY-luh-bank</i>), a noun from the dialect of Vågåmo, Norway</span></p>
           <div class="def">
             <p>A pounding headache, the kind you feel with every heartbeat.</p>
-            <p><i>Common causes:</i> slow queries, deadlocks, spreadsheets doing an app's job, “is there an app for this?” and “what am I looking at?”<br><i>Treatment:</i> Skeillebank.</p>
+            <p><i>Common causes:</i> slow queries, deadlocks, a spreadsheet doing an app's job, and the app nobody has built yet.<br><i>Treatment:</i> Skeillebank.</p>
           </div>
           <figure class="logo-figure">
             <img src="logo.webp" alt="The Skeillebank logo: a hand-drawn dinosaur eating a star" width="190" height="199">
@@ -597,13 +600,18 @@ footer.sfoot { display: grid; justify-items: center; text-align: center; gap: 0;
     <div class="contact">
       <div class="sec-head" style="margin-bottom:0">
         <h2>Got a skeillebank? Tell us about it.</h2>
-        <p>Book a free 30-minute call, or just email a few sentences: what isn't working, and what it's costing you in time or money.</p>
+        <p>One of our apps, an app for your business, or a headache you can't name yet: book a free 30-minute call, or email a few sentences about what isn't working and what it's costing you.</p>
       </div>
       <div class="contact-box">
         <p class="label">Free 30-minute call</p>
         <a class="btn primary call-btn" href="mailto:info@skeillebank.com?subject=Free%2030-minute%20call&amp;body=What%27s%20giving%20you%20a%20headache%3A%0A%0AWhen%20suits%20you%20for%20a%20call%3A%0A">Book a call by email</a>
         <p class="hint-line">Tell us roughly what the headache is and when suits you. We'll reply to set a time. We're in Omagh, County Tyrone; the call is by phone or video, wherever you are.</p>
-        <p class="label" style="margin-top:10px">Or email</p>
+        <p class="label" style="margin-top:10px">Or email us about</p>
+        <ul class="enquiry">
+          <li><a href="mailto:info@skeillebank.com?subject=One%20of%20your%20apps">One of our apps</a></li>
+          <li><a href="mailto:info@skeillebank.com?subject=An%20app%20for%20my%20business">An app for your business</a></li>
+          <li><a href="mailto:info@skeillebank.com?subject=Not%20sure%20yet">Not sure yet</a></li>
+        </ul>
         <p class="email"><a id="email" href="mailto:info@skeillebank.com">info@skeillebank.com</a></p>
         <button class="copy" id="copy" type="button">Copy address</button>
         <p class="hint" id="hint" role="status"></p>
@@ -614,9 +622,9 @@ footer.sfoot { display: grid; justify-items: center; text-align: center; gap: 0;
   <footer class="sfoot">
     <a class="wordmark" href="#top"><img src="logo.webp" alt="" width="38" height="40"><span class="wm">Skeillebank<i>.</i></span></a>
     <nav class="sfoot-links" aria-label="Footer">
+      <a href="#treated">Our apps</a>
+      <a href="#ideas">Built for you</a>
       <a href="#headaches">Headaches</a>
-      <a href="#how">How it works</a>
-      <a href="#treated">Treated</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
       <a href="https://www.linkedin.com/company/skeillebank/">LinkedIn</a>
