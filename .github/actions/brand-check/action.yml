@@ -1,0 +1,58 @@
+name: Brand check
+description: >-
+  Runs the Skeillebank brand check (Hallmark's sloplint, static and in Chrome) on a site's pages. On a pull request it
+  also checks the branch the PR merges into and fails only for FAILs the PR adds. Run by hand, it only reports.
+runs:
+  using: composite
+  steps:
+    - name: Check out this pull request
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      with:
+        path: head/site
+        persist-credentials: false
+
+    - name: Check out the branch it merges into
+      if: github.event_name == 'pull_request'
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      with:
+        ref: ${{ github.event.pull_request.base.sha }}
+        path: base/site
+        persist-credentials: false
+
+    - name: Install Hallmark and the browser driver
+      shell: bash
+      env:
+        # Pinned, so a Hallmark update can't turn every site red overnight. To update: use the commit
+        # `git ls-remote https://github.com/nutlope/hallmark HEAD` prints, after checking it locally.
+        HALLMARK_SHA: 04977e15f3dfd6ee4b74c887dac3eb52665d6c92
+      run: |
+        set -euo pipefail
+        hallmark="$GITHUB_ACTION_PATH/hallmark"
+        git init -q "$hallmark"
+        git -C "$hallmark" fetch -q --depth 1 https://github.com/nutlope/hallmark.git "$HALLMARK_SHA"
+        git -C "$hallmark" checkout -q FETCH_HEAD
+        mkdir -p "$RUNNER_TEMP/puppeteer"
+        npm install --prefix "$RUNNER_TEMP/puppeteer" --no-save --no-audit --no-fund puppeteer-core@24 >/dev/null
+        chrome=$(command -v google-chrome || command -v google-chrome-stable || command -v chromium)
+        # Ubuntu's AppArmor stops Chrome's sandbox on GitHub's runners. The pages checked are our own.
+        printf '#!/bin/sh\nexec "%s" --no-sandbox "$@"\n' "$chrome" > "$RUNNER_TEMP/chrome"
+        chmod +x "$RUNNER_TEMP/chrome"
+
+    - name: Run the brand check
+      shell: bash
+      env:
+        HALLMARK_PUPPETEER: ${{ runner.temp }}/puppeteer
+        CHROME_PATH: ${{ runner.temp }}/chrome
+      run: |
+        set -uo pipefail
+        check() { # exit 0 (clean) and 1 (FAILs found) both give a report; 2 means the check itself broke
+          node "$GITHUB_ACTION_PATH/brand-check.mjs" "$1" --json > "$2"; code=$?
+          if [ "$code" -gt 1 ]; then echo "::error title=Brand check::The check itself failed on $1 (exit $code)"; cat "$2"; exit 2; fi
+        }
+        check head/site "$RUNNER_TEMP/brand-head.json"
+        if [ -d base/site ]; then
+          check base/site "$RUNNER_TEMP/brand-base.json"
+          node "$GITHUB_ACTION_PATH/compare.mjs" "$RUNNER_TEMP/brand-head.json" "$RUNNER_TEMP/brand-base.json"
+        else
+          node "$GITHUB_ACTION_PATH/compare.mjs" "$RUNNER_TEMP/brand-head.json"
+        fi
