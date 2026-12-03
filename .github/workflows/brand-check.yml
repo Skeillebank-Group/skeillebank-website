@@ -1,0 +1,29 @@
+name: Brand check
+
+# Runs the brand check on every pull request (voice.md: "Before any page ships, run the brand check").
+# A pull request fails only if it adds a FAIL; the run page lists every finding. Run it by hand for a full report.
+# The check itself is .github/actions/brand-check in this repo, shared by all the sites. This repo runs its own copy,
+# so a pull request that changes the check is tested with the change.
+
+on:
+  pull_request:
+    paths-ignore: ['**/*.md']
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: brand-check-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  brand-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          sparse-checkout: .github/actions
+          persist-credentials: false
+      - uses: ./.github/actions/brand-check
